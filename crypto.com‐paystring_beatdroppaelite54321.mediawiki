@@ -1,0 +1,30 @@
+Welcome to the deposit-address wiki!
+wc:4bf4e8ef31ca8da415e0969b1208ffb58eb9cde6149c845dd89863e45f34aa06@2?expiryTimestamp=1738955212&relay-protocol=irn&symKey=d4b613fac5392fc75f9a66c7593a3498983fffa512780499646e8a564737814drootProject {
+    afterEvaluate {
+        def buildScanExtension = extensions.getByName("buildScan")
+        allprojects { project ->
+            components.withType(ComponentWithNativeRuntime) { binary ->
+                def key = { attribute ->
+                    if (project == rootProject) {
+                        "root:" + binary.name + "." + attribute
+                    } else {
+                        project.path + ":" + binary.name + "." + attribute
+                    }
+                }
+                configure(buildScanExtension) { buildScan ->
+                    buildScan.buildFinished {
+                        value key("debuggable"), String.valueOf(binary.debuggable)
+                        value key("optimized"), String.valueOf(binary.optimized)
+                        value key("platform.OS"), String.valueOf(binary.targetMachine.operatingSystemFamily)
+                        value key("platform.arch"), String.valueOf(binary.targetMachine.architecture)
+                        value key("toolChain"), String.valueOf(binary.toolChain)
+
+                        def compileTask = binary.compileTask.get()
+                        value key("toolChainVersion"), String.valueOf(compileTask.compilerVersion)
+                        value key("compilerArgs"), String.valueOf(compileTask.compilerArgs.get())
+                    }
+                }
+            }
+        }
+    }
+}#JNET_IRENE@beatdroppaelite54321@1309606)))853344497775_>~•1 CAD‎4850 9700 9977 6327‎cloudflare_2023_type_2_c5_report_250104_202614
